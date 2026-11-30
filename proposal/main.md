@@ -3,6 +3,7 @@ fontsize: 12pt
 linestretch: 1
 indent: true
 header-includes: |
+  ```{=latex}
   \usepackage{graphicx}
   \usepackage{float}
   \usepackage{subcaption}
@@ -20,6 +21,8 @@ header-includes: |
   \setotherlanguage{english}
 
   \setmainfont{Times New Roman}
+  \newfontfamily\cyrillicfont{Times New Roman}[Script=Default]
+  ```
 ---
 
 {{include sections/0_front/main.md}}
