@@ -132,7 +132,7 @@ y_i = \sum_{j=1}^{n} \frac{\exp\left(x_i^T x_j\right)}{\sum_{j'=1}^{n} \exp\left
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=8cm]{figures/2_basics/multihead.png}
+\includegraphics[width=9.5cm]{figures/2_basics/multihead.png}
 \caption{\textit{Multi-head attention}}
 \label{fig:multihead}
 \end{figure}
@@ -171,7 +171,7 @@ p_{i,\,2j} = \sin\left(\frac{i}{10000^{2j/d}}\right), \qquad p_{i,\,2j+1} = \cos
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=10cm]{figures/2_basics/posenc.png}
+\includegraphics[width=12cm]{figures/2_basics/posenc.png}
 \caption{Синусоидално позиционо кодирање}
 \label{fig:posenc}
 \end{figure}
@@ -216,7 +216,7 @@ p_{i,\,2j} = \sin\left(\frac{i}{10000^{2j/d}}\right), \qquad p_{i,\,2j+1} = \cos
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=11cm]{figures/2_basics/transformer.png}
+\includegraphics[width=13.5cm]{figures/2_basics/transformer.png}
 \caption{Трансформер архитектура, према [47]}
 \label{fig:transformer}
 \end{figure}

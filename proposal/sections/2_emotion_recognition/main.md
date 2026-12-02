@@ -32,7 +32,7 @@
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=8cm]{figures/1_introduction/plutchik_sr.png}
+\includegraphics[width=10.5cm]{figures/1_introduction/plutchik_sr.png}
 \caption{Плутчиков точак емоција, према [4]}
 \label{fig:plutchik}
 \end{figure}
@@ -47,7 +47,7 @@
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=8cm]{figures/1_introduction/russel.png}
+\includegraphics[width=10.5cm]{figures/1_introduction/russel.png}
 \caption{Раселов димензионални модел емоција, прилагођено према [5]}
 \label{fig:russel}
 \end{figure}
@@ -63,7 +63,7 @@
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=13cm]{figures/1_introduction/conceptnet_sr.png}
+\includegraphics[width=15cm]{figures/1_introduction/conceptnet_sr.png}
 \caption{Пример семантичке мреже \textit{ConceptNet}, прилагођено према [9]}
 \label{fig:conceptnet}
 \end{figure}
@@ -83,7 +83,7 @@
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=13cm]{figures/1_introduction/tipovi_sr.png}
+\includegraphics[width=\textwidth]{figures/1_introduction/tipovi_sr.png}
 \caption{Подела метода препознавања емоција по броју модалитета}
 \label{fig:types}
 \end{figure}

@@ -88,7 +88,7 @@ m_{\mathcal{N}(u)} = \sum_{v \in \mathcal{N}(u)} \alpha_{u,v} v_v, \qquad \alpha
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=12cm]{figures/2_basics/transformerconv.png}
+\includegraphics[width=14.5cm]{figures/2_basics/transformerconv.png}
 \caption{Слој граф трансформера \textit{TransformerConv} за чвор $u$, према [57]}
 \label{fig:gt}
 \end{figure}

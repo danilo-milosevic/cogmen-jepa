@@ -30,7 +30,7 @@ z = w^T x + b
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=9cm]{figures/2_basics/artificial_neuron.png}
+\includegraphics[width=10.5cm]{figures/2_basics/artificial_neuron.png}
 \caption{Модел вештачког неурона}
 \label{fig:artificial_neuron}
 \end{figure}
