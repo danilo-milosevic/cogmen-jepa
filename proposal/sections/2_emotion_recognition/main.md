@@ -63,7 +63,7 @@
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=15cm]{figures/1_introduction/conceptnet_sr.png}
+\includegraphics[width=15cm,height=9cm]{figures/1_introduction/conceptnet_sr.png}
 \caption{Пример семантичке мреже \textit{ConceptNet}, прилагођено према [9]}
 \label{fig:conceptnet}
 \end{figure}

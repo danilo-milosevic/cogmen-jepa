@@ -31,7 +31,7 @@
 \begin{tabular}{c}Проф. др Јелена Николић\end{tabular} \\
 \end{tabular}
 \par\vspace{2.5cm}
-Ниш, новембар 2026. године
+Ниш, децембар 2026. године
 \end{center}
 \thispagestyle{empty}
 ```
