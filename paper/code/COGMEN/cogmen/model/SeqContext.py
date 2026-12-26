@@ -30,20 +30,10 @@ class SeqContext(nn.Module):
                 self.nhead = h
                 break
 
-        self.audio_size = dataset_embedding_dims[Modality.AUDIO.value]
-        self.text_size  = dataset_embedding_dims[Modality.TEXT.value]
-        self.video_size = dataset_embedding_dims[Modality.VIDEO.value]
-
-        self.audio_encoding_layer = nn.Linear(self.audio_size, SHARED_EMBEDDING_SIZE)
-        self.text_encoding_layer  = nn.Linear(self.text_size,  SHARED_EMBEDDING_SIZE)
-        self.video_encoding_layer = nn.Linear(self.video_size, SHARED_EMBEDDING_SIZE)
-
-        self.modality_embedding      = nn.Embedding(MODALITY_COUNT,          SHARED_EMBEDDING_SIZE)
-        self.utterance_embedding = nn.Embedding(MAX_UTTERANCE_COUNT, SHARED_EMBEDDING_SIZE )
-
-        self.LayerNorm_a = nn.LayerNorm(SHARED_EMBEDDING_SIZE)
-        self.LayerNorm_t = nn.LayerNorm(SHARED_EMBEDDING_SIZE)
-        self.LayerNorm_v = nn.LayerNorm(SHARED_EMBEDDING_SIZE)
+        # both unused; creating the embedding consumes random numbers, so the same seed gives
+        # the same initial weights as the official COGMEN code
+        self.encoding_layer = nn.Embedding(110, self.input_size)
+        self.LayerNorm = nn.LayerNorm(self.input_size)
 
         if args.log_in_comet and not args.tuning:
             args.experiment.log_parameter(
@@ -92,6 +82,22 @@ class SeqContext(nn.Module):
         elif args.rnn == "modality_split_transformer":
             print("SeqContext-> USING Transformer with modality splitting")
             self.use_modality_tokens = True
+
+            self.audio_size = dataset_embedding_dims[Modality.AUDIO.value]
+            self.text_size  = dataset_embedding_dims[Modality.TEXT.value]
+            self.video_size = dataset_embedding_dims[Modality.VIDEO.value]
+
+            self.audio_encoding_layer = nn.Linear(self.audio_size, SHARED_EMBEDDING_SIZE)
+            self.text_encoding_layer  = nn.Linear(self.text_size,  SHARED_EMBEDDING_SIZE)
+            self.video_encoding_layer = nn.Linear(self.video_size, SHARED_EMBEDDING_SIZE)
+
+            self.modality_embedding      = nn.Embedding(MODALITY_COUNT,          SHARED_EMBEDDING_SIZE)
+            self.utterance_embedding = nn.Embedding(MAX_UTTERANCE_COUNT, SHARED_EMBEDDING_SIZE )
+
+            self.LayerNorm_a = nn.LayerNorm(SHARED_EMBEDDING_SIZE)
+            self.LayerNorm_t = nn.LayerNorm(SHARED_EMBEDDING_SIZE)
+            self.LayerNorm_v = nn.LayerNorm(SHARED_EMBEDDING_SIZE)
+
             self.input_size = SHARED_EMBEDDING_SIZE
             encoder_layer = torch.nn.TransformerEncoderLayer(
                 d_model=self.input_size,
