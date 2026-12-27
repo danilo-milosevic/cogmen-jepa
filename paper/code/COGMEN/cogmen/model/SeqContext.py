@@ -97,6 +97,10 @@ class SeqContext(nn.Module):
             self.LayerNorm_a = nn.LayerNorm(SHARED_EMBEDDING_SIZE)
             self.LayerNorm_t = nn.LayerNorm(SHARED_EMBEDDING_SIZE)
             self.LayerNorm_v = nn.LayerNorm(SHARED_EMBEDDING_SIZE)
+            if args.no_modality_norm:
+                self.LayerNorm_a = self.LayerNorm_t = self.LayerNorm_v = nn.Identity()
+                nn.init.normal_(self.modality_embedding.weight, std=0.02)
+                nn.init.normal_(self.utterance_embedding.weight, std=0.02)
 
             self.input_size = SHARED_EMBEDDING_SIZE
             encoder_layer = torch.nn.TransformerEncoderLayer(

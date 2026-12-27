@@ -229,6 +229,7 @@ if __name__ == "__main__":
     parser.add_argument("--gnn_nheads", type=int, default=1)
     parser.add_argument("--num_bases", type=int, default=7)
     parser.add_argument("--use_highway", action="store_true", default=False)
+    parser.add_argument("--no_modality_norm", action="store_true", default=False)
 
     # others
     parser.add_argument("--seed", type=int, default=24, help="Random seed.")
