@@ -117,8 +117,8 @@ class SeqContext(nn.Module):
             )
             print("args.drop_rate:", args.drop_rate)
 
-    def encode_tokens(self, lengths, x):
-        B, L, _ = x.shape # 
+    def encode_tokens(self, lengths, x, hidden = None):
+        B, L, _ = x.shape # B - number of conversations, L number of max utterances in any conversation
         a, t, v = torch.split(x, [self.audio_size, self.text_size, self.video_size], dim=-1)
 
         a = self.LayerNorm_a(self.audio_encoding_layer(a))
@@ -137,19 +137,31 @@ class SeqContext(nn.Module):
         tokens = tokens.reshape(B, L * MODALITY_COUNT, SHARED_EMBEDDING_SIZE) # tokens are now a_1 t_1 v_1 a_2 t_2 v_2 ...
         
         positions = torch.arange(L, device = x.device)[None, :]
-        pad = positions >= lengths[:, None]
-        pad = pad.repeat_interleave(MODALITY_COUNT, dim=1) # [B, 3L], True = padding
+        ignored_positions = positions >= lengths[:, None]
+        ignored_positions = ignored_positions.repeat_interleave(MODALITY_COUNT, dim=1) # [B, 3L], True = padding
+        if hidden is not None:
+            if hidden.shape != (B, L, MODALITY_COUNT):
+                raise ValueError(f"hidden must be {(B, L, MODALITY_COUNT)}, got {tuple(hidden.shape)}")
+            hidden_mask = hidden.reshape(B, L * MODALITY_COUNT)
+            ignored_positions |= hidden_mask
 
-        tokens = self.transformer_encoder(tokens, src_key_padding_mask=pad) # [B, 3L, 256]
+        tokens = self.transformer_encoder(tokens, src_key_padding_mask=ignored_positions) # [B, 3L, 256]
         tokens = self.transformer_out(tokens)                               # [B, 3L, hidden_dim]
         return tokens.reshape(B, L, MODALITY_COUNT, self.hidden_dim)        # [B, L, 3, hidden_dim]
+
+    def aggregate_tokens(self, tokens, hidden = None):
+        if hidden is None:
+            return tokens.mean(dim=2)
+        visible = (~hidden).unsqueeze(-1).float()
+        visible_tokens = tokens * visible
+        return visible_tokens.sum(dim=2) / visible.sum(dim=2).clamp(min=1)
 
     def forward(self, text_len_tensor, text_tensor):
         if self.use_transformer:
             rnn_out = self.transformer_encoder(text_tensor)
             rnn_out = self.transformer_out(rnn_out)
         elif self.use_modality_tokens:
-            return self.encode_tokens(text_len_tensor, text_tensor).mean(dim=2)
+            return self.aggregate_tokens(self.encode_tokens(text_len_tensor, text_tensor))
         else:
             packed = pack_padded_sequence(
                 text_tensor, text_len_tensor, batch_first=True, enforce_sorted=False
