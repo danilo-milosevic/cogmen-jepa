@@ -108,6 +108,7 @@ class SeqContext(nn.Module):
                 nhead=8, # 256 divisible by 8
                 dropout=args.drop_rate,
                 batch_first=True,
+                norm_first=args.pre_norm,
             )
             self.transformer_encoder = torch.nn.TransformerEncoder(
                 encoder_layer, num_layers=args.seqcontext_nlayer, enable_nested_tensor=False
