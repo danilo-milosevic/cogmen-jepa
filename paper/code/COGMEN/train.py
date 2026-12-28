@@ -231,6 +231,7 @@ if __name__ == "__main__":
     parser.add_argument("--use_highway", action="store_true", default=False)
     parser.add_argument("--no_modality_norm", action="store_true", default=False)
     parser.add_argument("--pre_norm", action="store_true", default=False)
+    parser.add_argument("--concat_fusion", action="store_true", default=False)
 
     # others
     parser.add_argument("--seed", type=int, default=24, help="Random seed.")

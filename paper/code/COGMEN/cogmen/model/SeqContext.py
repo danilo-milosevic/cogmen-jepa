@@ -43,6 +43,7 @@ class SeqContext(nn.Module):
 
         self.use_transformer = False
         self.use_modality_tokens = False
+        self.fusion = None
         if args.rnn == "lstm":
             print("SeqContext-> USING LSTM")
             self.rnn = nn.LSTM(
@@ -116,6 +117,12 @@ class SeqContext(nn.Module):
             self.transformer_out = torch.nn.Linear(
                 self.input_size, self.hidden_dim, bias=True
             )
+            if args.concat_fusion:
+                # concatenated modality tokens -> one vector per utterance; starts as the plain mean
+                self.fusion = nn.Linear(MODALITY_COUNT * self.hidden_dim, self.hidden_dim)
+                with torch.no_grad():
+                    self.fusion.weight.copy_(torch.eye(self.hidden_dim).repeat(1, MODALITY_COUNT) / MODALITY_COUNT)
+                    self.fusion.bias.zero_()
             print("args.drop_rate:", args.drop_rate)
 
     def encode_tokens(self, lengths, x, hidden = None):
@@ -151,6 +158,12 @@ class SeqContext(nn.Module):
         return tokens.reshape(B, L, MODALITY_COUNT, self.hidden_dim)        # [B, L, 3, hidden_dim]
 
     def aggregate_tokens(self, tokens, hidden = None):
+        if self.fusion is not None:
+            if hidden is not None:
+                # hidden tokens become zeros, the visible ones are scaled up to make up for them
+                visible = (~hidden).unsqueeze(-1).float()
+                tokens = tokens * visible * MODALITY_COUNT / visible.sum(dim=2, keepdim=True).clamp(min=1)
+            return self.fusion(tokens.flatten(start_dim=2)) # [B, L, 3 * hidden_dim] -> [B, L, hidden_dim]
         if hidden is None:
             return tokens.mean(dim=2)
         visible = (~hidden).unsqueeze(-1).float()
