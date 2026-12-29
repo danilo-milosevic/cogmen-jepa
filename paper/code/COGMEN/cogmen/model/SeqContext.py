@@ -83,6 +83,7 @@ class SeqContext(nn.Module):
         elif args.rnn == "modality_split_transformer":
             print("SeqContext-> USING Transformer with modality splitting")
             self.use_modality_tokens = True
+            self.hide_video = args.hide_video
 
             self.audio_size = dataset_embedding_dims[Modality.AUDIO.value]
             self.text_size  = dataset_embedding_dims[Modality.TEXT.value]
@@ -175,7 +176,13 @@ class SeqContext(nn.Module):
             rnn_out = self.transformer_encoder(text_tensor)
             rnn_out = self.transformer_out(rnn_out)
         elif self.use_modality_tokens:
-            return self.aggregate_tokens(self.encode_tokens(text_len_tensor, text_tensor))
+            hidden = None
+            if self.hide_video:
+                # video is hidden in training and evaluation, so the model never sees it
+                B, L, _ = text_tensor.shape
+                hidden = torch.zeros(B, L, MODALITY_COUNT, dtype=torch.bool, device=text_tensor.device)
+                hidden[:, :, 2] = True
+            return self.aggregate_tokens(self.encode_tokens(text_len_tensor, text_tensor, hidden), hidden)
         else:
             packed = pack_padded_sequence(
                 text_tensor, text_len_tensor, batch_first=True, enforce_sorted=False
